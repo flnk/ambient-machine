@@ -1,70 +1,70 @@
 # Ambient
 
-Native generative ambient music machine written in Rust: drone + notes, FDN reverb,
-ping-pong delay, 8-band EQ with live spectrum, sleep timer, WAV recording.
+Нативна генеративна ембієнт-машина на Rust: дрон + ноти, FDN-реверберація,
+пінг-понг дилей, 8-смуговий еквалайзер із живим спектром, таймер сну, запис у WAV.
 
-Runs on Windows, macOS (Intel and Apple Silicon) and Linux.
+Працює на Windows, macOS (Intel та Apple Silicon) і Linux.
 
-## Download
+## Завантаження
 
-Ready-made builds are on the [Releases](../../releases) page:
+Готові збірки лежать на сторінці [Releases](../../releases):
 
-| System | File |
+| Система | Файл |
 |---|---|
-| Windows 10/11 | `ambient-windows.zip` (unzip, run `ambient.exe`) |
+| Windows 10/11 | `ambient-windows.zip` (розпакуйте, запустіть `ambient.exe`) |
 | macOS Intel | `ambient-macos-intel.zip` |
 | macOS Apple Silicon | `ambient-macos-arm64.zip` |
 | Linux | `ambient-linux-x86_64.tar.gz` |
 
-The builds are not signed with a paid certificate, so the first launch shows a warning:
+Збірки не підписані платним сертифікатом, тому під час першого запуску з'явиться попередження:
 
-- **Windows:** SmartScreen -> "More info" -> "Run anyway".
-- **macOS:** right-click `Ambient.app` -> "Open" -> "Open". If it says the app is damaged,
-  run `xattr -cr /path/to/Ambient.app` in Terminal.
+- **Windows:** SmartScreen -> «Докладніше» -> «Все одно виконати».
+- **macOS:** правий клік на `Ambient.app` -> «Відкрити» -> «Відкрити». Якщо система пише,
+  що програма пошкоджена, виконайте в Терміналі `xattr -cr /шлях/до/Ambient.app`.
 
-## Build from source
+## Збірка з вихідного коду
 
-Install Rust from <https://rustup.rs>, then:
+Встановіть Rust з <https://rustup.rs>, потім:
 
     cargo build --release
 
-The binary appears in `target/release/`.
+Готовий файл з'явиться в `target/release/`.
 
-- **Windows:** the Visual Studio Build Tools (C++ workload) are required.
-- **Linux (Fedora):** `sudo dnf install cargo gcc pkgconf-pkg-config alsa-lib-devel`, then
-  `bash install.sh` (`bash install.sh uninstall` to remove).
+- **Windows:** потрібні Visual Studio Build Tools (робоче навантаження C++).
+- **Linux (Fedora):** `sudo dnf install cargo gcc pkgconf-pkg-config alsa-lib-devel`, потім
+  `bash install.sh` (`bash install.sh uninstall` для видалення).
 - **Linux (Debian/Ubuntu):** `sudo apt install build-essential pkg-config libasound2-dev libxkbcommon-dev libwayland-dev libgl1-mesa-dev`.
 
-## Keys
+## Клавіші
 
-Space play/pause - 1/2/3 worlds - M mix panel - Up/Down volume - R record
-T next timbre - X surprise me - L lite/full graphics
-Right-click the orb: play a note (pitch follows the mouse X position)
+Пробіл пауза/відтворення - 1/2/3 світи - M панель мікшера - Вгору/Вниз гучність - R запис
+T наступний тембр - X здивуй мене - L полегшена/повна графіка
+Правий клік по кулі: зіграти ноту (висота залежить від позиції миші по X)
 
-## Mix panel
+## Панель мікшера
 
-- sound: EQ (drag points, double-click resets), reverb, delay, tempo
-- music: timbre (soft/bell/pad), density, melody wander, register,
-  key shift, evolve (slow swells), key drift, "surprise me"
+- звук: еквалайзер (перетягуйте точки, подвійний клік скидає), реверберація, дилей, темп
+- музика: тембр (м'який/дзвін/пад), щільність, блукання мелодії, регістр,
+  зсув тональності, еволюція (повільні хвилі), дрейф тональності, «здивуй мене»
 
-## Offline render (no window, ~30x faster than real time)
+## Офлайн-рендер (без вікна, приблизно в 30 разів швидше за реальний час)
 
     ambient render --secs 3600 --world night --seed 42 --out night.wav
 
-Same seed gives the same piece. Uses saved settings unless `--defaults`.
+Однаковий seed дає однаковий твір. Використовуються збережені налаштування, якщо не вказано `--defaults`.
 
-## Performance diagnostics
+## Діагностика продуктивності
 
-    AMBIENT_FPS=1 ambient      # prints renderer name and average frame time
-    AMBIENT_LITE=1 ambient     # force lite graphics (AMBIENT_LITE=0 forces full)
+    AMBIENT_FPS=1 ambient      # виводить назву рендерера та середній час кадру
+    AMBIENT_LITE=1 ambient     # примусово полегшена графіка (AMBIENT_LITE=0 примусово повна)
 
-Lite mode is also switched on automatically on software GL or when frames are slow.
+Полегшений режим також вмикається автоматично на програмному GL або коли кадри повільні.
 
-## Files
+## Файли
 
-Recordings are 24-bit WAV files:
+Записи зберігаються як 24-бітні WAV-файли:
 
-| System | Recordings | Settings |
+| Система | Записи | Налаштування |
 |---|---|---|
 | Windows | `Music\Ambient` | `%APPDATA%\ambient` |
 | macOS | `~/Music/Ambient` | `~/Library/Application Support/ambient` |
