@@ -13,14 +13,20 @@
 |---|---|
 | Windows 10/11 | `ambient-windows.zip` (розпакуйте, запустіть `ambient.exe`) |
 | macOS Intel | `ambient-macos-intel.zip` |
-| macOS Apple Silicon | `ambient-macos-arm64.zip` |
+| macOS Apple Silicon (M1–M4) | `ambient-macos-arm64.zip` |
 | Linux | `ambient-linux-x86_64.tar.gz` |
 
 Збірки не підписані платним сертифікатом, тому під час першого запуску з'явиться попередження:
 
 - **Windows:** SmartScreen -> «Докладніше» -> «Все одно виконати».
-- **macOS:** правий клік на `Ambient.app` -> «Відкрити» -> «Відкрити». Якщо система пише,
-  що програма пошкоджена, виконайте в Терміналі `xattr -cr /шлях/до/Ambient.app`.
+- **macOS:** правий клік на `Ambient.app` -> «Відкрити» -> «Відкрити».
+  Якщо система пише, що програма пошкоджена: правий клік на розпаковану папку ->
+  «Служби» -> «Новий термінал у папці», вставте команду і натисніть Enter:
+
+      xattr -cr Ambient.app && open Ambient.app
+
+- **Linux:** розпакуйте архів, у папці виконайте `chmod +x ambient && ./ambient`.
+  Потрібна бібліотека ALSA (`libasound2` у Debian/Ubuntu, `alsa-lib` у Fedora).
 
 ## Збірка з вихідного коду
 
